@@ -32,6 +32,7 @@
 上流プロキシサーバのプロファイルを複数登録することができ、タスクトレイのメニューから切り替えることができます。
 
 上流プロキシサーバとして、以下のプロトコルをサポートしています。
+
 - HTTP（認証あり／なし）
 - HTTPS（認証あり／なし）
 - SOCKS v4（認証あり／なし）
@@ -110,6 +111,7 @@ $ npm run build
 $ npm run build:all
 $ npm run build:win:ia32
 $ npm run build:win:x64
+$ npm run build:win:arm64
 $ npm run build:mac:x64
 $ npm run build:mac:arm64
 $ npm run build:mac:universal

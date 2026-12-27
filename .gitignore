@@ -2,13 +2,17 @@
 node_modules
 
 # logs
+logs
 *.log
-
-# next.js
-.next
-next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
 # build
-/app
-/dist
-tsconfig.tsbuildinfo
+dist
+dist-electron
+dist-ssr
+*.local
+release

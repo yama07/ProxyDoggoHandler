@@ -2,13 +2,14 @@ appId: jp.yama07.ProxyDoggoHandler
 productName: Proxy Doggo Handler
 copyright: Copyright © 2022 Naoki Yamamoto
 directories:
-  output: dist
+  output: release
   buildResources: resources
 files:
   - from: .
     filter:
       - package.json
-      - app
+      - "dist"
+      - "dist-electron"
 publish: null
 artifactName: ${productName}.${ext}
 afterSign: "./scripts/notarize.mjs"

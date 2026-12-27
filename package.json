@@ -45,7 +45,7 @@
     "electron-serve": "3.0.1",
     "electron-store": "12.0.0",
     "electron-window-state": "5.0.3",
-    "minimatch": "11.0.9",
+    "minimatch": "11.0.10",
     "proxy-chain": "3.0.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",

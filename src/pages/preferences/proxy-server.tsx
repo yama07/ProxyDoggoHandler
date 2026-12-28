@@ -5,7 +5,7 @@ import { Controller, useForm } from "react-hook-form";
 
 import { type ProxyPreference, proxyPreferenceSchema } from "#shared/preference/proxyPreference.ts";
 
-import { proxyPrefContext, setProxyPrefContext } from "#renderer/contexts/ProxyPrefContext.tsx";
+import { proxyPrefContext, setProxyPrefContext } from "#renderer/contexts/ProxyPrefContext.ts";
 
 const ProxyServer: React.FC = () => {
   const proxyPref = useContext(proxyPrefContext);

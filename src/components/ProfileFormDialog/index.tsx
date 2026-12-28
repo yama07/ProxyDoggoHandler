@@ -14,7 +14,7 @@ import {
   Select,
   TextField,
 } from "@mui/material";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 
 import { dogIconIds } from "#shared/icon/dogIcon.ts";
 import { type Profile, protocolIds, protocols } from "#shared/preference/profilePreference.ts";
@@ -31,15 +31,15 @@ type Props = {
 const ProfileFormDialog: React.FC<Props> = (props: Props) => {
   const defaultValues: FormValues = profileToFormValues(props.oldProfile);
 
-  const { handleSubmit, watch, control, trigger } = useForm<FormValues, unknown, Profile>({
+  const { handleSubmit, control, trigger } = useForm<FormValues, unknown, Profile>({
     criteriaMode: "all",
     shouldUseNativeValidation: false,
     defaultValues,
     resolver: zodResolver(formValuesSchema),
   });
 
-  const protocol = watch("connectionSetting.protocol");
-  const needsAuth = watch("connectionSetting.needsAuth");
+  const protocol = useWatch({ control, name: "connectionSetting.protocol" });
+  const needsAuth = useWatch({ control, name: "connectionSetting.needsAuth" });
 
   const onClose = () => {
     props.onDismiss();

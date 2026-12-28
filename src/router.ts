@@ -4,7 +4,8 @@ import Profiles from "./pages/preferences/profiles";
 import PreferenceLayout from "./pages/preferences/_PreferenceLayout";
 import Appearance from "./pages/preferences/appearance";
 import ProxyServer from "./pages/preferences/proxy-server";
-import About, { aboutLoader } from "./pages/about";
+import About from "./pages/about";
+import { aboutLoader } from "./loaders/about-loader";
 
 const router = createHashRouter([
   {

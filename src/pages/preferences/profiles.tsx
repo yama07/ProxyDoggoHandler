@@ -9,7 +9,7 @@ import ProfileTable from "#renderer/components/ProfileTable.tsx";
 import {
   profilesPrefContext,
   setProfilesPrefContext,
-} from "#renderer/contexts/ProfilesPrefContext.tsx";
+} from "#renderer/contexts/ProfilesPrefContext.ts";
 
 const Profiles: React.FC = () => {
   const profilesPref = useContext(profilesPrefContext);

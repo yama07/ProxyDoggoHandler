@@ -1,6 +1,6 @@
-import { AppearancePrefProvider } from "./AppearancePrefContext";
-import { ProfilesPrefProvider } from "./ProfilesPrefContext";
-import { ProxyPrefProvider } from "./ProxyPrefContext";
+import { AppearancePrefProvider } from "./AppearancePrefProvider";
+import { ProfilesPrefProvider } from "./ProfilesPrefProvider";
+import { ProxyPrefProvider } from "./ProxyPrefProvider";
 
 type Props = {
   children: React.ReactNode;

@@ -9,8 +9,8 @@ import TrayIconStyleToggleButtonGroup from "#renderer/components/TrayIconStyleTo
 import {
   appearancePrefContext,
   setAppearancePrefContext,
-} from "#renderer/contexts/AppearancePrefContext.tsx";
-import { profilesPrefContext } from "#renderer/contexts/ProfilesPrefContext.tsx";
+} from "#renderer/contexts/AppearancePrefContext.ts";
+import { profilesPrefContext } from "#renderer/contexts/ProfilesPrefContext.ts";
 import { usePlatformTheme } from "#renderer/hooks/usePlatformTheme.ts";
 
 const Appearance: React.FC = () => {

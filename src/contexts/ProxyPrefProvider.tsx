@@ -1,19 +1,7 @@
-import {
-  createContext,
-  type Dispatch,
-  type SetStateAction,
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { type ProxyPreference, proxyPreference } from "#shared/preference/proxyPreference.ts";
-
-export const proxyPrefContext = createContext<ProxyPreference>(proxyPreference.defaults);
-
-export const setProxyPrefContext = createContext<Dispatch<SetStateAction<ProxyPreference>>>(
-  () => undefined,
-);
+import { proxyPrefContext, setProxyPrefContext } from "#renderer/contexts/ProxyPrefContext.ts";
 
 type Props = {
   children: React.ReactNode;

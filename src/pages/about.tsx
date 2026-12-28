@@ -2,17 +2,7 @@ import { useLoaderData } from "react-router";
 import { Box, CssBaseline, Link, ThemeProvider, Typography } from "@mui/material";
 
 import { theme } from "#renderer/lib/theme.ts";
-
-export async function aboutLoader() {
-  const [name, version, copyright, homepage] = await Promise.all([
-    window.app.getName(),
-    window.app.getVersion(),
-    window.app.getCopyright(),
-    window.app.getHomepage(),
-  ]);
-
-  return { name, version, copyright, homepage };
-}
+import { aboutLoader } from "#renderer/loaders/about-loader.ts";
 
 const About: React.FC = () => {
   const { name, version, copyright, homepage } = useLoaderData() as Awaited<

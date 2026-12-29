@@ -7,7 +7,6 @@ import { prefsStore } from "./helpers/prefs-store";
 import { proxy } from "./helpers/proxy";
 import { tray } from "./helpers/tray";
 import { prefsStoreIpcHandler } from "./ipc/prefs-store-ipc-handler";
-import { prefsWindowIpcHandler } from "./ipc/prefs-window-ipc-handler";
 import { systemIpcHandler } from "./ipc/system-ipc-handler";
 import { electronShellIpcHandler } from "./ipc/electron-shell-ipc-handlers";
 import { appIpcHandler } from "./ipc/app-ipc-handlers";
@@ -135,7 +134,7 @@ const setup = async () => {
         prefsStore.set("profiles", newPreference);
       },
       clickPrefsWindowMenu: async () =>
-        await prefsWindow.open([prefsWindowIpcHandler, systemIpcHandler, prefsStoreIpcHandler]),
+        await prefsWindow.open([systemIpcHandler, prefsStoreIpcHandler]),
       clickAboutWindow: async () => {
         await aboutWindow.open([appIpcHandler, electronShellIpcHandler]);
       },
@@ -169,7 +168,7 @@ const setup = async () => {
   await setup();
 
   if (prefsStore.get("appearance").isOpenAtStartup) {
-    await prefsWindow.open([prefsWindowIpcHandler, systemIpcHandler, prefsStoreIpcHandler]);
+    await prefsWindow.open([systemIpcHandler, prefsStoreIpcHandler]);
   }
 })();
 

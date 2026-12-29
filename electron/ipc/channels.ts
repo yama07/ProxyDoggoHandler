@@ -11,15 +11,6 @@ export default {
   system: {
     platform: "system.platform",
   },
-  prefsWindow: {
-    close: "prefsWindow.close",
-    maximize: "prefsWindow.maximize",
-    unmaximize: "prefsWindow.unmaximize",
-    minimize: "prefsWindow.minimize",
-    isMaximized: "prefsWindow.isMaximized",
-    onMaximize: "prefsWindow.onMaximize",
-    onUnmaximize: "prefsWindow.onUnmaximize",
-  },
   prefsStore: {
     getAppearance: "prefsStore.getAppearance",
     setAppearance: "prefsStore.setAppearance",

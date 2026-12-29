@@ -28,30 +28,6 @@ const systemApi = {
 export type SystemApi = typeof systemApi;
 contextBridge.exposeInMainWorld("system", systemApi);
 
-const prefsWindowApi = {
-  close: () => ipcRenderer.send(channels.prefsWindow.close),
-  maximize: () => ipcRenderer.send(channels.prefsWindow.maximize),
-  unmaximize: () => ipcRenderer.send(channels.prefsWindow.unmaximize),
-  minimize: () => ipcRenderer.send(channels.prefsWindow.minimize),
-  isMaximized: (): Promise<boolean> => ipcRenderer.invoke(channels.prefsWindow.isMaximized),
-  onMaximize: (callback?: () => void) => {
-    if (callback === undefined) {
-      ipcRenderer.removeAllListeners(channels.prefsWindow.onMaximize);
-    } else {
-      ipcRenderer.on(channels.prefsWindow.onMaximize, callback);
-    }
-  },
-  onUnmaximize: (callback?: () => void) => {
-    if (callback === undefined) {
-      ipcRenderer.removeAllListeners(channels.prefsWindow.onUnmaximize);
-    } else {
-      ipcRenderer.on(channels.prefsWindow.onUnmaximize, callback);
-    }
-  },
-};
-export type PrefsWindowApi = typeof prefsWindowApi;
-contextBridge.exposeInMainWorld("prefsWindow", prefsWindowApi);
-
 const prefsStoreApi = {
   getAppearance: (): Promise<AppearancePreference> =>
     ipcRenderer.invoke(channels.prefsStore.getAppearance),

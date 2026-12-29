@@ -30,11 +30,13 @@ const open = async (ipcHandlers?: IpcHandler[]) => {
     minHeight: 600,
     titleBarStyle: "hidden",
     ...(platformUtils.isMacos
-      ? {
-          color: "rgba(0, 0, 0, 0)",
-          symbolColor: "#ffffff",
-        }
-      : {}),
+      ? {}
+      : {
+          titleBarOverlay: {
+            color: "rgba(0, 0, 0, 0)",
+            symbolColor: "#ffffff",
+          },
+        }),
     title: "環境設定 | Proxy Doggo Handler",
     webPreferences: {
       nodeIntegration: false,

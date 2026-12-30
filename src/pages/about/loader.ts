@@ -8,3 +8,5 @@ export async function aboutLoader() {
 
   return { name, version, copyright, homepage };
 }
+
+export type AboutLoaderData = Awaited<ReturnType<typeof aboutLoader>>;

@@ -4,13 +4,13 @@ import Profiles from "./pages/preferences/profiles";
 import PreferenceLayout from "./pages/preferences/_PreferenceLayout";
 import Appearance from "./pages/preferences/appearance";
 import ProxyServer from "./pages/preferences/proxy-server";
-import About from "./pages/about";
-import { aboutLoader } from "./loaders/about-loader";
+import AboutPage from "./pages/about/Page";
+import { aboutLoader } from "./pages/about/loader";
 
 const router = createHashRouter([
   {
     path: "/about",
-    Component: About,
+    Component: AboutPage,
     loader: aboutLoader,
     HydrateFallback: () => null,
   },

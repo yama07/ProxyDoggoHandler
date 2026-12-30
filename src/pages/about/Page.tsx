@@ -2,12 +2,10 @@ import { useLoaderData } from "react-router";
 import { Box, CssBaseline, Link, ThemeProvider, Typography } from "@mui/material";
 
 import { theme } from "#renderer/lib/theme.ts";
-import { aboutLoader } from "#renderer/loaders/about-loader.ts";
+import { AboutLoaderData } from "./loader.ts";
 
-const About: React.FC = () => {
-  const { name, version, copyright, homepage } = useLoaderData() as Awaited<
-    ReturnType<typeof aboutLoader>
-  >;
+const AboutPage: React.FC = () => {
+  const { name, version, copyright, homepage } = useLoaderData() as AboutLoaderData;
 
   const openUrl = () => window.electronShell.openExternal(homepage);
 
@@ -45,4 +43,4 @@ const About: React.FC = () => {
   );
 };
 
-export default About;
+export default AboutPage;

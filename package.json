@@ -30,8 +30,7 @@
     "build:mac:universal": "tsc && vite build && electron-builder --mac --universal",
     "lint": "oxlint",
     "format": "oxfmt",
-    "format:check": "oxfmt --check",
-    "preview": "vite preview"
+    "check": "oxfmt --check && oxlint && tsc --noEmit"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
